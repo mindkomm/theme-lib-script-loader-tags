@@ -36,7 +36,7 @@ The functions in WordPress core don’t behave exactly the same:
 
 ## Installation
 
-This package requires WordPress 6.2 or newer.
+This package requires PHP 8.3 and WordPress 6.2 or newer.
 
 You can install the package with Composer:
 
