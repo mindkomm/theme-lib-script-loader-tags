@@ -1,0 +1,16 @@
+on:
+  push:
+    branches:
+      - main
+
+name: CI
+
+permissions:
+  contents: write
+  pull-requests: write
+  packages: write
+  issues: write
+
+jobs:
+  release:
+    uses: mindkomm/workflows/.github/workflows/release.yml@main
