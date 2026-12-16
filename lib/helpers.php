@@ -16,7 +16,7 @@ namespace Mind\ScriptLoaderTags;
  *
  * @return string The updated HTML.
  */
-function add_script_tag_attributes( $tag, $types ) {
+function add_script_tag_attributes( string $tag, array $types ): string {
 	$attributes = array_intersect_key( [
 		'async'    => [ 'async', true ],
 		'defer'    => [ 'defer', true ],
@@ -36,7 +36,7 @@ function add_script_tag_attributes( $tag, $types ) {
 			continue;
 		}
 
-		foreach ( $attributes as list( $name, $value ) ) {
+		foreach ( $attributes as [ $name, $value ] ) {
 			$processor->set_attribute( $name, $value );
 		}
 	}

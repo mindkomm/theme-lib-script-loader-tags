@@ -22,11 +22,11 @@ add_filter( 'script_loader_tag', function( $tag, $handle, $src ) {
 	$types = [];
 
 	foreach ( $pipes as $pipe => $type ) {
-		if ( strpos( $handle, $pipe ) > -1 ) {
+		if ( str_contains( $handle, $pipe ) ) {
 			$tag     = str_replace( $pipe, '', $tag );
 			$types[] = $type;
 		}
 	}
 
-	return Mind\ScriptLoaderTags\add_script_tag_attributes( $tag, $types );
+	return Mind\ScriptLoaderTags\add_script_tag_attributes( (string) $tag, $types );
 }, 10, 3 );
