@@ -1,16 +1,38 @@
 # Script Loader Tags
 
-Helper functionality for enqueueing scripts in WordPress themes with the following `<script>` tag attributes, because WordPress doesn’t support that for `wp_register_script()` or `wp_enqueue_script()`:
+Helper functionality for enqueueing scripts in WordPress themes with the following `<script>` tag attributes:
 
 - `async`
 - `defer`
 - `nomodule`
 - `type="module"`
 
-WordPress doesn’t provide a default way to enqueue scripts with the above attributes. This package
+This package
 
 - Adds a [`script_loader_tag`](https://developer.wordpress.org/reference/hooks/script_loader_tag/) filter to make it possible for you to set async and defer attributes through the name of the script that should be enqueued.
 - Adds a `update_script_tag()` function so you can control how scripts are loaded, when you don’t have control over the name of the handle the script is using.
+
+## Do you still need this package?
+
+When this package was created, WordPress didn’t provide a way to enqueue scripts with these attributes. Newer versions do, so we recommend using the functions in WordPress core for new themes:
+
+| This package | WordPress core | Since |
+| --- | --- | --- |
+| `\|defer`, `\|async` | [`strategy` argument](https://developer.wordpress.org/reference/functions/wp_enqueue_script/) of `wp_enqueue_script()` | 6.3 |
+| `\|module` | [`wp_enqueue_script_module()`](https://developer.wordpress.org/reference/functions/wp_enqueue_script_module/) | 6.5 |
+| `\|nomodule` | No direct equivalent, but possible with the [`wp_script_attributes`](https://developer.wordpress.org/reference/hooks/wp_script_attributes/) filter | 5.7 |
+| `update_script_tag()` with `defer` or `async` | `wp_script_add_data( $handle, 'strategy', 'defer' )` | 6.3 |
+
+```php
+wp_enqueue_script( 'js-app', $src, [], null, [ 'strategy' => 'defer' ] );
+
+wp_enqueue_script_module( 'js-app', $src );
+```
+
+The functions in WordPress core don’t behave exactly the same:
+
+- The `strategy` is not guaranteed. To keep the execution order, WordPress falls back to a blocking script if the script has an inline script in the `after` position or if an enqueued script that depends on it isn’t delayed as well. This package always adds the attribute.
+- Script modules can’t have classic scripts like `jquery` or `wp-i18n` as dependencies and don’t work with `wp_localize_script()` or `wp_add_inline_script()`. This package is still useful if you need these for a script with `type="module"`.
 
 ## Installation
 
