@@ -1,37 +1,37 @@
 {
-    "name": "mindkomm/theme-lib-script-loader-tags",
-    "type": "library",
-    "description": "Async and defer attribute helper tags for enqueueing scripts in WordPress themes",
-    "license": "MIT",
-    "require": {
-      "php": ">=8.3"
-    },
-    "autoload": {
-      "files": [
-        "autoload.php"
-      ]
-    },
-    "autoload-dev": {
-      "psr-4": {
-        "Mind\\ScriptLoaderTags\\Tests\\": "tests/"
-      }
-    },
-    "require-dev": {
-      "mantle-framework/testkit": "^1.22"
-    },
-    "scripts": {
-      "test": "phpunit"
-    },
-    "config": {
-      "allow-plugins": {
-        "alleyinteractive/composer-wordpress-autoloader": false
-      }
-    },
-    "authors": [
-        {
-            "name": "Lukas Gaechter",
-            "email": "lukas.gaechter@mind.ch",
-            "homepage": "https://www.mind.ch"
-        }
+  "name": "mindkomm/theme-lib-script-loader-tags",
+  "type": "library",
+  "description": "Async and defer attribute helper tags for enqueueing scripts in WordPress themes",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.3"
+  },
+  "autoload": {
+    "files": [
+      "autoload.php"
     ]
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Mind\\ScriptLoaderTags\\Tests\\": "tests/"
+    }
+  },
+  "require-dev": {
+    "mantle-framework/testkit": "^1.22"
+  },
+  "scripts": {
+    "test": "phpunit"
+  },
+  "config": {
+    "allow-plugins": {
+      "alleyinteractive/composer-wordpress-autoloader": false
+    }
+  },
+  "authors": [
+    {
+      "name": "Lukas Gaechter",
+      "email": "lukas.gaechter@mind.ch",
+      "homepage": "https://www.mind.ch"
+    }
+  ]
 }
