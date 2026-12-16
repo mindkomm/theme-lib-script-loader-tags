@@ -12,19 +12,21 @@ add_filter( 'script_loader_tag', function( $tag, $handle, $src ) {
 	$pipes = [
 		'|async'    => 'async',
 		'|defer'    => 'defer',
-		'|module'   => 'type="module"',
+		'|module'   => 'module',
 		'|nomodule' => 'nomodule',
 		// Deprecated.
 		'--async'    => 'async',
 		'--defer'    => 'async',
 	];
 
-	foreach ( $pipes as $pipe => $value ) {
+	$types = [];
+
+	foreach ( $pipes as $pipe => $type ) {
 		if ( strpos( $handle, $pipe ) > -1 ) {
-			$tag = str_replace( $pipe, '', $tag );
-			$tag = str_replace( ' src', " {$value} src", $tag );
+			$tag     = str_replace( $pipe, '', $tag );
+			$types[] = $type;
 		}
 	}
 
-	return $tag;
+	return Mind\ScriptLoaderTags\add_script_tag_attributes( $tag, $types );
 }, 10, 3 );

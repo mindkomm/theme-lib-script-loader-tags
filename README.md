@@ -14,6 +14,8 @@ WordPress doesn’t provide a default way to enqueue scripts with the above attr
 
 ## Installation
 
+This package requires WordPress 6.2 or newer.
+
 You can install the package with Composer:
 
 ```bash

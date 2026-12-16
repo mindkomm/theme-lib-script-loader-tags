@@ -14,47 +14,13 @@ function update_script_tag( $handle = [], $add = [] ) {
 	$handle = (array) $handle;
 	$add    = (array) $add;
 
-	$attributes = [];
-
-	foreach ( $add as $type ) {
-		switch ( $type ) {
-			case 'async':
-				$attributes[] = 'async';
-				break;
-			case 'defer':
-				$attributes[] = 'defer';
-				break;
-			case 'module':
-				$attributes[] = 'type="module"';
-				break;
-			case 'nomodule':
-				$attributes[] = 'nomodule';
-				break;
-		}
-	}
-
-	if ( empty( $attributes ) ) {
-		return;
-	}
-
-	$filter = function( $tag, $current_handle ) use ( $handle, $attributes ) {
+	$filter = function( $tag, $current_handle ) use ( $handle, $add ) {
 		// Bailout if the handle does not apply.
 		if ( ! in_array( $current_handle, $handle, true ) ) {
 			return $tag;
 		}
 
-		// Remove existing attributes from attributes array if they are already set on a tag.
-		foreach ( $attributes as $key => $attribute ) {
-			if ( preg_match( "/\s{$attribute}[\s>]/", $tag ) ) {
-				unset( $attributes[ $key ] );
-			}
-		}
-
-		if ( empty( $attributes ) ) {
-			return $tag;
-		}
-
-		return str_replace( ' src', sprintf( ' %s src', join( ' ', $attributes ) ), $tag );
+		return Mind\ScriptLoaderTags\add_script_tag_attributes( $tag, $add );
 	};
 
 	add_filter( 'script_loader_tag', $filter, 10, 2 );
