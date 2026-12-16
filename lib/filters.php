@@ -16,6 +16,7 @@ add_filter( 'script_loader_tag', function( $tag, $handle, $src ) {
 		'|nomodule' => 'nomodule',
 	];
 
+	$tag   = (string) $tag;
 	$types = [];
 
 	foreach ( $pipes as $pipe => $type ) {
@@ -25,5 +26,5 @@ add_filter( 'script_loader_tag', function( $tag, $handle, $src ) {
 		}
 	}
 
-	return Mind\ScriptLoaderTags\add_script_tag_attributes( (string) $tag, $types );
+	return Mind\ScriptLoaderTags\add_script_tag_attributes( $tag, $types );
 }, 10, 3 );
