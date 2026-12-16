@@ -14,9 +14,6 @@ add_filter( 'script_loader_tag', function( $tag, $handle, $src ) {
 		'|defer'    => 'defer',
 		'|module'   => 'module',
 		'|nomodule' => 'nomodule',
-		// Deprecated.
-		'--async'    => 'async',
-		'--defer'    => 'async',
 	];
 
 	$types = [];
