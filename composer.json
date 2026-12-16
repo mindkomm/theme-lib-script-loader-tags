@@ -11,6 +11,22 @@
         "autoload.php"
       ]
     },
+    "autoload-dev": {
+      "psr-4": {
+        "Mind\\ScriptLoaderTags\\Tests\\": "tests/"
+      }
+    },
+    "require-dev": {
+      "mantle-framework/testkit": "^1.22"
+    },
+    "scripts": {
+      "test": "phpunit"
+    },
+    "config": {
+      "allow-plugins": {
+        "alleyinteractive/composer-wordpress-autoloader": false
+      }
+    },
     "authors": [
         {
             "name": "Lukas Gaechter",

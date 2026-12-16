@@ -115,6 +115,15 @@ This function is useful
 
 
 
+## Tests
+
+```bash
+composer install
+composer test
+```
+
+The tests run in a separate WordPress installation with an SQLite database in the `tmp` folder. Use the `WP_VERSION` environment variable to test a different version of WordPress. Delete the `tmp` folder before you switch versions.
+
 ## Support
 
 This is a library that we use at MIND to develop WordPress themes. You’re free to use it, but currently, we don’t provide any support. 
